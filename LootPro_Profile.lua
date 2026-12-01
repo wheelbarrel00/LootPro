@@ -45,6 +45,16 @@ addon.DEFAULTS = {
     lootSpecReminder = true,
     hideLootToasts = false,
     vendorGrays = { enabled = false, interval = 0.2, details = false, progressBar = true },
+    groupLoot = {
+        enabled = false, grow = "UP", scale = 1.0, width = 325, spacing = 2, offset = 0, buttonSize = 28, fontSize = 12,
+        barTexture = "Blizzard", background = { r = 0, g = 0, b = 0, a = 0.85 }, hideTransmog = false,
+        point = "CENTER", relativePoint = "CENTER", x = 350, y = -100,
+        timeLeft = false, itemLevel = false, prefix = true, prefixEquip = "*", prefixUpgrade = "+",
+        hlUpgrade = false, hlNewLook = false, urgent = false,
+        roleIcons = true, winIcon = true, listWaiting = false,
+        afterRoll = "WINNER", minQuality = 2, showCounts = true, wonStay = 20, lostStay = 10,
+        hlWatch = false, feedLine = false, autoRoll = false, autoNeed = false, addRoll = 2, rules = {},
+    },
     loot = { size = 22, font = "Friz Quadrata TT", fade = 6, outline = "OUTLINE", width = 200, height = 200, point = "CENTER", relativePoint = "CENTER", x = 0, y = 50, maxLines = 4, scale = 1.0, align = "CENTER", position = "BOTTOM", newest = "BOTTOM" },
     combat = { size = 20, font = "Friz Quadrata TT", fade = 6, outline = "OUTLINE", width = 200, height = 200, point = "CENTER", relativePoint = "CENTER", x = 0, y = 150, maxLines = 4, scale = 1.0, align = "CENTER", position = "BOTTOM", newest = "BOTTOM" },
     colors = {

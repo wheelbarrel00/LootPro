@@ -1073,6 +1073,7 @@ local function LootTextEmit(text, r, g, b)
     if LootProConfig.framedLoot then RowText(f, text, r, g, b)
     else f.display:AddMessage(text, r, g, b) end
 end
+addon.PostLootText = LootTextEmit
 
 -- Pooled param tables + pre-bound timer fns (rotated per event) so the hot loot path allocates zero closures. A slot is reused only after POOL_SIZE events, sized so an AoE burst cannot wrap the pool inside the 0.1s defer window and force a line out before its BAG_UPDATE lands.
 local POOL_SIZE = 48
@@ -1513,6 +1514,7 @@ function addon:UpdateAllVisuals()
             f.display:Show()
         end
     end
+    if self.ApplyGroupLoot then self.ApplyGroupLoot() end
 end
 
 local QUEST_TEST_ICON = "Interface\\Icons\\INV_Misc_Note_01"

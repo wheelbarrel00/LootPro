@@ -37,6 +37,17 @@ ns.about = {
 
     changelog = {
         {
+            version = "3.3.0", date = "2026-11-30",
+            sections = {
+                { head = "New Features", items = {
+                    "Group Loot, a new page in the settings window after Notifications. Turn on Use Loot Pro Roll Windows and your group loot rolls show in Loot Pro's own style: one bar per roll in a stack you can place anywhere, each with the item, its countdown, and the Need, Greed, Transmog or Disenchant, and Pass buttons. Point at a bar for the item's tooltip, shift-click it to link it in chat, or ctrl-click it to try it on. You choose the scale, width, spacing, button size, text size, bar texture, background color, and which way the stack grows. Unlock Windows lets you drag the stack into place, and Start Test Mode shows sample rolls with pretend group members. It stays off until you turn it on. If XLoot's group loot or ElvUI's loot roll is already drawing your rolls, Loot Pro leaves them alone and says so on the page.",
+                    "Each roll can show its time left, its item level, and a mark before items you can equip and items that are an upgrade for you. Upgrades can get a green border, appearances you have not collected a blue one (retail and WoW Forever), and items on your Watch list a gold one, and the countdown can turn red as time runs out. Upgrades come from Loot Pro's own check and from Pawn when it is installed. On Classic Era, TBC Anniversary, and Mists of Pandaria Classic the green border and the upgrade mark need Pawn.",
+                    "See how each roll is going. Each button can show how many players picked it, and pointing at a button lists who picked it and what they rolled. Once you roll, the bar can stay up to show who is in the lead and then name the winner, with their role and the icon of the roll that won. Choose whether it closes, stays unless you passed, or stays until the winner, set the lowest quality that stays, and set how long rolls you won and lost stay up. The result can also be posted to the loot feed.",
+                    "Auto roll. List up to 50 items and Loot Pro rolls on them for you the moment their roll starts, with Need, Greed, Disenchant (Mists of Pandaria Classic), or Pass. Shift-click a roll button to add that item with that roll, and shift-click it again to remove it. On retail and WoW Forever a Greed or Transmog rule rolls Transmog when the item offers it and Greed when it does not. Need rules only roll once Allow Auto-Need is on, nothing is rolled under master loot, and the bind on pickup prompt is only answered for rolls Loot Pro made itself.",
+                } },
+            },
+        },
+        {
             version = "3.2.1", date = "2026-11-14",
             sections = {
                 { head = "Bug Fixes", items = {

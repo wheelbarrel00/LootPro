@@ -1,6 +1,6 @@
 # Loot Pro
 
-**A clean replacement for World of Warcraft's scrolling loot and combat text. Loot Pro gives you two feeds you can place anywhere, one for loot and money and one for combat, experience, and reputation, with a color and an on and off switch for every kind of message. On top of that it adds the loot tools the default UI never had: a session recap with gold per hour, alerts for the items you are hunting, gear markers, a block list, and automatic gray selling. It works the moment you install it, and every extra stays off until you turn it on, apart from a loot spec reminder that only speaks up when something is wrong.**
+**A clean replacement for World of Warcraft's scrolling loot and combat text. Loot Pro gives you two feeds you can place anywhere, one for loot and money and one for combat, experience, and reputation, with a color and an on and off switch for every kind of message. On top of that it adds the loot tools the default UI never had: a session recap with gold per hour, alerts for the items you are hunting, gear markers, a block list, automatic gray selling, and group loot roll windows with auto roll. It works the moment you install it, and every extra stays off until you turn it on, apart from a loot spec reminder that only speaks up when something is wrong.**
 
 [![Join our Discord](https://img.shields.io/badge/Discord-Join-5865F2?style=flat-square&logo=discord&logoColor=white)](https://discord.gg/vm8K2WfQUE) [![Version](https://img.shields.io/github/v/release/wheelbarrel00/LootPro?color=6D0501&label=Version&style=flat-square)](https://github.com/wheelbarrel00/LootPro/releases) ![WoW Midnight](https://img.shields.io/badge/WoW-Midnight12.1-8B0000?style=flat-square) ![WoW Classic Era](https://img.shields.io/badge/WoW-ClassicEra1.15.9-8B0000?style=flat-square) ![WoW TBC](https://img.shields.io/badge/WoW-BurningCrusade2.5.6-8B0000?style=flat-square) ![WoW MoP](https://img.shields.io/badge/WoW-MoP5.5.4-8B0000?style=flat-square) ![WoW Forever](https://img.shields.io/badge/WoW-Forever1.60.1-8B0000?style=flat-square) ![Dependencies](https://img.shields.io/badge/Dependencies-None-6D0501?style=flat-square) [![License](https://img.shields.io/github/license/wheelbarrel00/LootPro?style=flat-square&color=333333)](https://github.com/wheelbarrel00/LootPro/blob/main/LICENSE)
 
@@ -13,20 +13,21 @@
 3. General: looting, the minimap button, and updates
 4. Layout: placing and styling the two feeds
 5. Notifications: what shows up, and in what color
-6. Recap: your session at a glance
-7. Watch: alerts for items you name
-8. Rare Drops: alerts, gear markers, and loot spec
-9. Block: hiding loot by name
-10. Vendor: selling grays
-11. About
-12. Item tooltips
-13. Slash commands
-14. Minimap button
-15. Flavor differences
-16. Reset All Settings
-17. Dependencies
-18. Gallery
-19. Found a bug
+6. Group Loot: your group's loot rolls
+7. Recap: your session at a glance
+8. Watch: alerts for items you name
+9. Rare Drops: alerts, gear markers, and loot spec
+10. Block: hiding loot by name
+11. Vendor: selling grays
+12. About
+13. Item tooltips
+14. Slash commands
+15. Minimap button
+16. Flavor differences
+17. Reset All Settings
+18. Dependencies
+19. Gallery
+20. Found a bug
 
 ***
 
@@ -42,7 +43,7 @@ Each feed has its own size, fade time, maximum line count, font, and outline, an
 
 Everything past that is optional and off by default, so you turn on only what you want. The one exception is the loot spec reminder, which is on from the start because it only speaks up when your loot spec does not match the spec you are playing.
 
-Loot Pro never equips, trades, or destroys anything. Two features do act for you once you turn them on, and both are off by default: Speedy AutoLoot takes items from a corpse on your behalf, and automatic gray selling on the Vendor page sells gray items while a merchant window is open.
+Loot Pro never equips, trades, or destroys anything. Three features do act for you once you turn them on, and all three are off by default: Speedy AutoLoot takes items from a corpse on your behalf, automatic gray selling on the Vendor page sells gray items while a merchant window is open, and auto roll on the Group Loot page rolls on the items you list.
 
 ***
 
@@ -57,7 +58,7 @@ If the settings window is in the way, drag it aside by its title bar, or make it
 
 That is enough to use it. Everything below is optional.
 
-The settings window has nine pages, listed down its left side: General, Layout, Notifications, Recap, Watch, Rare Drops, Block, Vendor, and About. It opens on the page you used last. Unlock Windows and Start Test Mode sit at the bottom of both the Layout and Notifications pages, so you can drag a feed or watch your changes land without leaving the page you are tuning. A setting that does nothing while another one is off is dimmed until that one is on, and every slider takes a typed value if you click its number.
+The settings window has ten pages, listed down its left side: General, Layout, Notifications, Group Loot, Recap, Watch, Rare Drops, Block, Vendor, and About. It opens on the page you used last. Unlock Windows and Start Test Mode sit at the bottom of the Layout, Notifications, and Group Loot pages, so you can drag a feed or watch your changes land without leaving the page you are tuning. A setting that does nothing while another one is off is dimmed until that one is on, and every slider takes a typed value if you click its number.
 
 Where an option below is marked **Retail only**, the Classic versions leave it out. WoW Forever runs on the Retail client and keeps it, see [Flavor differences](#flavor-differences).
 
@@ -203,6 +204,54 @@ Hidden items still count toward the session recap, and watch and rare drop alert
 **Display Experience** (on) shows the experience you earn. **Show Combat Follower XP** (off) under it adds experience earned by your pet, battle pet, or follower.
 
 **Display Delve Companion XP** (off), **Display Skill Gains**, **Display Honor Gains**, **Display Reputation Gain**, and **Display Reputation Loss** (all on) round out the combat feed.
+
+***
+
+# Group Loot: your group's loot rolls
+
+**Options > Group Loot.** Off by default. Tick **Use Loot Pro Roll Windows** and Loot Pro draws your group loot rolls in place of Blizzard's roll windows: one bar per roll in a stack, each with the item's icon, its name in its quality color, a countdown, and the roll buttons. On Retail and WoW Forever the buttons are Need, Greed, Transmog, and Pass. On Classic Era and TBC they are Need, Greed, and Pass, and Mists of Pandaria Classic adds Disenchant. A button you cannot use is grayed out, and pointing at it says why.
+
+Point at a bar for the item's tooltip and hold Shift to compare it with what you wear. Shift-click the bar to link the item in chat, or control-click it for the dressing room. Untick the box at any time and every roll still running goes straight back to Blizzard's window. If XLoot's group loot or ElvUI's loot roll is already drawing your rolls, Loot Pro stays off, names it on the page, and leaves your rolls to it. Bonus roll prompts are never touched.
+
+**Unlock Windows** and **Start Test Mode** sit at the bottom of this page, as on Layout and Notifications. Unlocked, a **GROUP ROLLS** anchor appears so you can drag the stack into place. Test Mode adds four sample rolls with pretend group members who pick their rolls a moment apart, so you can watch every setting below at work.
+
+## Roll Windows
+
+**Grow** (Up) sets which way the stack grows from its anchor. **Scale** (50% to 200%, default 100%), **Width** (150 to 700, default 325), **Spacing** (-25 to 25, default 2), and **Offset** (-25 to 25, default 0) size and space the bars. A spacing below 0 overlaps them, and an offset steps each bar sideways from the one before it. **Button Size** (16 to 48, default 28) and **Text Size** (8 to 24, default 12) size the roll buttons and the text, and each bar grows to fit them. The font and its outline follow the Loot Feed's, set on the Layout page. **Bar Texture** picks the countdown bar from your installed media, and **Background Color** sets the color behind each bar, opacity included.
+
+**Hide Transmog Button** (off, Retail only) removes the Transmog button to save room. Greed then rolls Transmog on items that offer it, so you roll exactly as before.
+
+With Masque installed, the roll icons get their own skin group, **Loot Pro: Roll Icons**.
+
+## On Each Roll
+
+**Show Time Remaining** and **Show Item Level** (both off) put the seconds left and the item level on the item's icon.
+
+**Equippable and Upgrade Prefix** (on) puts a mark before the item's name: a gray `*` when you can equip it and a green `+` when it is an upgrade for you. The two boxes under it change the marks. With Pawn installed, Pawn's arrow also sits on the Need or Greed button of an item Pawn calls an upgrade, while this option is on.
+
+**Role Icons** (on) puts a tank, healer, or damage icon before player names. **Winning Roll Icon** (on) puts the icon of the roll that won before the winner's name. **List Waiting Players** (off) adds the players who have not chosen yet to a bar's tooltip.
+
+## Highlights
+
+Four switches, all off by default, color a bar's border. **Upgrades (green)** marks an upgrade for you, **New Appearances (blue)** (Retail only) an appearance you have not collected, and **Watched Items (gold)** an item on your Watch list. **Urgent Timer Color** turns the countdown and the border red as the roll runs out. Upgrades come from Loot Pro's own upgrade check and from Pawn when it is installed, so on the Classic versions the green border and the green `+` need Pawn.
+
+## After You Roll
+
+Each button shows how many players have picked it, and pointing at a button lists who picked it and what they rolled, highest first. **Show Roll Counts** (on) turns the numbers off.
+
+**After You Roll** (Keep it until the winner) decides what a bar does once you roll. **Close it** closes the bar at once. **Keep it unless I passed** keeps it unless you passed, and letting a roll run out counts as a pass. **Keep it until the winner** always keeps it. A kept bar trades its buttons for the roll's progress. On Retail and WoW Forever that reads Rolling... and then the player in the lead. On the Classic versions it reads the leading roll and how many picked it, such as Need: 2, green when you are in it and red when you are not. Once the game names a winner, the bar shows them in their class color, or Pass: All when everyone passed.
+
+**Minimum Quality** (Uncommon+) closes rolls below it as soon as you choose. **Won Rolls Stay** (20 seconds) and **Lost Rolls Stay** (10 seconds), each 5 to 30, set how long a finished roll stays up.
+
+**Post Results to the Loot Feed** (off) adds a line to the loot feed when a winner is named, such as `Brakka won [item] (Need 77)`, `You won [item]`, or `Everyone passed on [item]`. Only rolls whose bar is still up when the winner is named get a line, so it is dimmed while After You Roll is set to Close it.
+
+## Auto Roll
+
+**Roll Automatically** (off) rolls for you on the items in the **Auto Roll Rules** list the moment their roll starts. It works only while Use Loot Pro Roll Windows is on, never under master loot, and never on Test Mode's samples. Each item has its own roll: **Need**, **Greed**, **Disenchant** (Mists of Pandaria Classic), **Pass**, or **Greed or Transmog** (Retail only), which rolls Transmog when the item offers it and Greed when it does not. A rule the item does not allow, such as Greed on an item with no Greed, is skipped and you roll yourself. A Pass rule rolls without ever showing the bar. Every other rule shows the bar and rolls as if you had clicked, so After You Roll still applies.
+
+**Allow Auto-Need** (off) has to be on before a Need rule rolls. While it is off, Need rules are skipped and you roll those items yourself. When an auto roll brings up the game's bind on pickup prompt, Loot Pro answers it, but only for the rolls it made itself.
+
+To add a rule, pick its roll in **Add As** (Greed), then type an item ID or shift-click an item into the **Add Item** box and press Enter or **Add**. Rules need an item ID or link, since a name could match more than one item. Adding an item that is already on the list changes its roll. Quicker still, shift-click a button on a roll bar to give that item that roll, and shift-click the same button again to remove the rule. Chat confirms each change. The list holds up to fifty items, each with its icon, its name in its quality color, and a tag naming its roll. Click the X on an entry to remove it.
 
 ***
 
@@ -381,6 +430,9 @@ Loot Pro runs on Midnight (12.1), Classic Era (1.15.9), Burning Crusade Classic 
 | Warband bank in item totals | Yes | Not available, no warband bank | Yes |
 | "Already owned" collectible tooltips | Yes | Not available, no shared journals | Present, with only what Forever's own journals hold |
 | Notable-item alerts for uncollected mounts, pets, and toys | Yes | Fires for all mounts, pets, and toys | As Retail |
+| Group Loot Transmog button, Greed or Transmog rule, and New Appearances border | Yes | Not available, no transmog rolls | Yes |
+| Group Loot Disenchant button and rule | Not available | Mists of Pandaria Classic only | Not available |
+| Group Loot green upgrade border | Yes, with or without Pawn | Needs Pawn | Yes, with or without Pawn |
 | Everything else | Yes | Yes | Yes |
 
 On the Classic versions, options that do not apply are simply left out of the settings window rather than shown and broken. WoW Forever plays by the original game's rules on the modern Midnight client, so Loot Pro treats it as Retail and keeps the Retail-only options, even where a Vanilla ruleset gives them nothing to find. The loot spec reminder is the one option it leaves out.
@@ -389,7 +441,7 @@ On the Classic versions, options that do not apply are simply left out of the se
 
 # Reset All Settings
 
-A red button at the bottom of the General page. It asks you to confirm first, because it clears more than it might sound like: every color, every toggle, every slider, your window positions, the settings window's position and scale, **and both your watch list and your block list**. It cannot be undone.
+A red button at the bottom of the General page. It asks you to confirm first, because it clears more than it might sound like: every color, every toggle, every slider, your window positions, the settings window's position and scale, **and your watch list, your block list, and your auto roll list**. It cannot be undone.
 
 Two things it leaves alone. Your current recap session keeps running, and Fast Loot is Blizzard's own setting, so it stays as you had it.
 

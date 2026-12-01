@@ -188,7 +188,7 @@ local function entryRow(self, list, i, watch, onRemove)
 end
 
 -- True while the client has yet to load the item, whose quality then arrives with GET_ITEM_INFO_RECEIVED
-local function paintEntry(row, e, watch, failed)
+local function paintEntry(row, e, watch, failed, tagFor)
     local text, pending = e.label or e.key or "?", false
     local r, g, b = ui:Color("text")
     if watch and e.id then
@@ -213,7 +213,9 @@ local function paintEntry(row, e, watch, failed)
         local item = e.id ~= nil
         row.icon:SetShown(item)
         row.slot:SetShown(not item)
-        row.tag:SetShown(not item)
+        local tag = tagFor and tagFor(e)
+        if tag then row.tag:SetText(tag) end
+        row.tag:SetShown(tag ~= nil or (not tagFor and not item))
         row.tag:ClearAllPoints()
         row.tag:SetPoint("LEFT", fs, "RIGHT", LIST_GAP, 0)
     end
@@ -255,6 +257,8 @@ function Settings.ListCard(self, content, stack, spec)
             message = "Already on the list"
         elseif reason == "currency" then
             message = "Currencies can't be watched"
+        elseif spec.messages and spec.messages[reason] then
+            message = spec.messages[reason]
         end
         paint()
     end
@@ -297,7 +301,7 @@ function Settings.ListCard(self, content, stack, spec)
         wipe(waiting)
         local pending = false
         for i, e in ipairs(spec.items()) do
-            if rows[i] and paintEntry(rows[i], e, spec.watch, failed) then
+            if rows[i] and paintEntry(rows[i], e, spec.watch, failed, spec.tag) then
                 waiting[e.id] = true
                 pending = true
             end
@@ -382,6 +386,7 @@ local function startTest()
     addon.combatFrame.display:SetFading(false)
     addon.lootFrame.display:SetFading(false)
     addon:PostTestMessages()
+    if addon.GroupLootTest then addon.GroupLootTest(true) end
     paintTest()
 end
 
@@ -392,6 +397,7 @@ local function stopTest()
     addon.combatFrame.display:Clear()
     addon.lootFrame.display:Clear()
     addon:ClearFramedRows()
+    if addon.GroupLootTest then addon.GroupLootTest(false) end
     paintTest()
 end
 
@@ -404,9 +410,9 @@ function Settings.FeedFooter(self, bar)
     local unlock = self:CreateCheckbox(bar, "Unlock Windows",
         function() return not LootProConfig.locked end,
         function(v) setLocked(not v) end,
-        "Unlocks the loot and combat feeds so you can drag them into place. They lock again when this window closes.")
+        "Unlocks the loot and combat feeds, and the roll windows when Group Loot is on, so you can drag them into place. They lock again when this window closes.")
     unlock:SetPoint("LEFT")
-    local tip = "Fills both feeds with sample lines in your current settings, so you can see each change as you make it. Stops when this window closes."
+    local tip = "Fills both feeds with sample lines in your current settings, and shows sample rolls when Group Loot is on, so you can see each change as you make it. Stops when this window closes."
     local pair = {
         start = self:CreateButton(bar, "Start Test Mode", nil, startTest, tip),
         stop  = self:CreateButton(bar, "Stop Test Mode", nil, stopTest, tip, "primary"),
