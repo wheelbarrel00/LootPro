@@ -421,7 +421,7 @@ Loot Pro runs on Midnight (12.1), Classic Era (1.15.9), Burning Crusade Classic 
 |---|---|---|---|
 | Item level on gear | Yes | Yes | Yes |
 | Quest item coloring | Yes | Yes | Yes |
-| New transmog appearance marker | Yes | Not available, no appearance collection | Present, but a Vanilla ruleset has no appearances to collect |
+| New transmog appearance marker | Yes | Not available, no appearance collection | Yes |
 | Gear upgrade marker and alert | Yes | Not available | Present, and works from item level and primary stat as on Retail |
 | Tertiary stat marker | Yes | Not available, no tertiary stats | Present, but Vanilla gear carries no tertiary stats |
 | Upgrade track marker | Yes | Not available, no upgrade tracks | Present, but a Vanilla ruleset has no upgrade tracks |
