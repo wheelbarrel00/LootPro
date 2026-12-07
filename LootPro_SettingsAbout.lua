@@ -7,6 +7,7 @@ local COMMANDS = {
     { "/lp", "Open or close the Loot Pro window" },
     { "/lp recap", "Print the session recap to chat" },
     { "/lp recap reset", "Reset the session recap" },
+    { "/lp report", "Open your instance reports" },
     { "/lp pause", "Pause or resume the session timer" },
     { "/lp whatsnew", "Reopen the What's New window" },
     { "/lp about", "Open this About page" },

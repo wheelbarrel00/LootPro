@@ -37,6 +37,18 @@ ns.about = {
 
     changelog = {
         {
+            version = "3.4.0", date = "2026-12-06",
+            sections = {
+                { head = "New Features", items = {
+                    "Instance Reports, a new card on the Recap page. Loot Pro now saves a report for each dungeon and raid you run: how long it took, the bosses you killed and when, the gold you looted, how many items you looted, the XP you earned, and who in your group got what. Open them any time with Open Instance Reports, the minimap button's new Instance Reports action, or /lp report. The window keeps your last 10 runs (5 to 25 with Keep the Last), picks a run from a dropdown, and can delete one you do not want. Solo runs are recorded too, and on retail and WoW Forever you can add delves and scenarios.",
+                    "After a run, a popup near the top of your screen tells you its report is ready, and clicking it opens the report. Pick a clickable chat link instead, or turn the notice off and open reports when you like. The popup waits until you leave combat. Start Test Mode and the card's Test Notice button show a sample notice and a sample report.",
+                    "A run lasts until its last boss dies or the game marks it done, as it does for a finder dungeon, a Mythic+ key or a delve. Dying and running back never ends it, and leaving for up to 10 minutes, for a hearth or a disconnect, keeps it open. A run you leave unfinished with no boss killed is not saved.",
+                    "Boss loot is read from the boss loot banner as well as from chat, so it is still listed during encounters on retail and WoW Forever, and an item reported by chat, the banner and the roll results is counted once. Items won by a roll show the roll, such as Need 87. Group Members' Items sets the lowest quality listed for the others in your group, Uncommon and up by default, and your own items are always listed, with grays counted under Details.",
+                    "On retail and WoW Forever each report adds a Group stats table from the game's damage meter, with each player's damage, healing, interrupts and deaths. A Mythic+ run shows its key level, its time against the limit, and how many levels the key went up.",
+                } },
+            },
+        },
+        {
             version = "3.3.0", date = "2026-11-30",
             sections = {
                 { head = "New Features", items = {

@@ -45,6 +45,7 @@ addon.DEFAULTS = {
     lootSpecReminder = true,
     hideLootToasts = false,
     vendorGrays = { enabled = false, interval = 0.2, details = false, progressBar = true },
+    reports = { enabled = true, dungeons = true, raids = true, delves = false, notice = "popup", minQuality = 2, keep = 10 },
     groupLoot = {
         enabled = false, grow = "UP", scale = 1.0, width = 325, spacing = 2, offset = 0, buttonSize = 28, fontSize = 12,
         barTexture = "Blizzard", background = { r = 0, g = 0, b = 0, a = 0.85 }, hideTransmog = false,

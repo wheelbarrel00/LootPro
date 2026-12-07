@@ -1,6 +1,6 @@
 # Loot Pro
 
-**A clean replacement for World of Warcraft's scrolling loot and combat text. Loot Pro gives you two feeds you can place anywhere, one for loot and money and one for combat, experience, and reputation, with a color and an on and off switch for every kind of message. On top of that it adds the loot tools the default UI never had: a session recap with gold per hour, alerts for the items you are hunting, gear markers, a block list, automatic gray selling, and group loot roll windows with auto roll. It works the moment you install it, and every extra stays off until you turn it on, apart from a loot spec reminder that only speaks up when something is wrong.**
+**A clean replacement for World of Warcraft's scrolling loot and combat text. Loot Pro gives you two feeds you can place anywhere, one for loot and money and one for combat, experience, and reputation, with a color and an on and off switch for every kind of message. On top of that it adds the loot tools the default UI never had: a session recap with gold per hour, a report for every dungeon and raid you run, alerts for the items you are hunting, gear markers, a block list, automatic gray selling, and group loot roll windows with auto roll. It works the moment you install it, and every extra stays off until you turn it on, apart from a loot spec reminder that only speaks up when something is wrong and the instance reports, which only save a report after each run.**
 
 [![Join our Discord](https://img.shields.io/badge/Discord-Join-5865F2?style=flat-square&logo=discord&logoColor=white)](https://discord.gg/vm8K2WfQUE) [![Version](https://img.shields.io/github/v/release/wheelbarrel00/LootPro?color=6D0501&label=Version&style=flat-square)](https://github.com/wheelbarrel00/LootPro/releases) ![WoW Midnight](https://img.shields.io/badge/WoW-Midnight12.1-8B0000?style=flat-square) ![WoW Classic Era](https://img.shields.io/badge/WoW-ClassicEra1.15.9-8B0000?style=flat-square) ![WoW TBC](https://img.shields.io/badge/WoW-BurningCrusade2.5.6-8B0000?style=flat-square) ![WoW MoP](https://img.shields.io/badge/WoW-MoP5.5.4-8B0000?style=flat-square) ![WoW Forever](https://img.shields.io/badge/WoW-Forever1.60.1-8B0000?style=flat-square) ![Dependencies](https://img.shields.io/badge/Dependencies-None-6D0501?style=flat-square) [![License](https://img.shields.io/github/license/wheelbarrel00/LootPro?style=flat-square&color=333333)](https://github.com/wheelbarrel00/LootPro/blob/main/LICENSE)
 
@@ -14,7 +14,7 @@
 4. Layout: placing and styling the two feeds
 5. Notifications: what shows up, and in what color
 6. Group Loot: your group's loot rolls
-7. Recap: your session at a glance
+7. Recap: your session and your instance runs
 8. Watch: alerts for items you name
 9. Rare Drops: alerts, gear markers, and loot spec
 10. Block: hiding loot by name
@@ -41,7 +41,7 @@ Loot Pro replaces the default scrolling combat and loot text with two feeds you 
 
 Each feed has its own size, fade time, maximum line count, font, and outline, and its own text alignment, position, and line order. Every kind of message has its own color and its own on and off switch. Out of the box you get clean text with inline item icons and a running total of how many of each item you own.
 
-Everything past that is optional and off by default, so you turn on only what you want. The one exception is the loot spec reminder, which is on from the start because it only speaks up when your loot spec does not match the spec you are playing.
+Everything past that is optional and off by default, so you turn on only what you want. There are two exceptions. The loot spec reminder is on from the start because it only speaks up when your loot spec does not match the spec you are playing, and the instance reports are on because they only save a report after each dungeon and raid you run and show a small notice when one is ready.
 
 Loot Pro never equips, trades, or destroys anything. Three features do act for you once you turn them on, and all three are off by default: Speedy AutoLoot takes items from a corpse on your behalf, automatic gray selling on the Vendor page sells gray items while a merchant window is open, and auto roll on the Group Loot page rolls on the items you list.
 
@@ -78,7 +78,7 @@ Where an option below is marked **Retail only**, the Classic versions leave it o
 
 **Show Minimap Icon** (on) shows or hides the minimap button.
 
-**Left Click**, **Right Click**, and **Middle Click** set what each click does. Each offers Open Settings, Print Recap, Toggle Lock, and Nothing, and the defaults are Open Settings, Print Recap, and Toggle Lock. The clicks also work from a data broker display such as Titan Panel, even with the minimap icon hidden.
+**Left Click**, **Right Click**, and **Middle Click** set what each click does. Each offers Open Settings, Print Recap, Toggle Lock, Instance Reports, and Nothing, and the defaults are Open Settings, Print Recap, and Toggle Lock. The clicks also work from a data broker display such as Titan Panel, even with the minimap icon hidden.
 
 ## Options Window
 
@@ -255,9 +255,9 @@ To add a rule, pick its roll in **Add As** (Greed), then type an item ID or shif
 
 ***
 
-# Recap: your session at a glance
+# Recap: your session and your instance runs
 
-**Options > Recap.** Off by default. Tick **Enable Session Recap** to start tracking. Turning it on or off starts a fresh session.
+**Options > Recap.** The session recap is off by default. Tick **Enable Session Recap** to start tracking. Turning it on or off starts a fresh session.
 
 Once on, the **This Session** card shows four figures across the top: how long the session has run, your total gold, your gold per hour, and the number of items looted. Gold per hour reads "-" until a minute has passed. Below them are your current zone, your gold broken down by where it came from, items per hour, and your loot broken down by rarity. A **Currencies** card lists every currency you have earned, and a **Notable Drops** card lists up to ten of your most recent Epic-or-better drops, newest first. Hover one for its tooltip, or shift-click it to link it in chat. Each card appears once it has something to show.
 
@@ -268,6 +268,27 @@ Gold is split into **Gold looted**, **Quest rewards**, **Vendor income**, **Mail
 The session lives in memory. A `/reload` keeps it and logging out clears it, so it never bloats your saved variables.
 
 You can print the same summary to chat at any time with **`/lp recap`**, which is handy for pasting into a group chat.
+
+## Instance Reports
+
+**On by default.** Loot Pro saves a report for each dungeon and raid you run, solo or in a group, so you can look back at it whenever you like. A report shows how long the run took, the bosses you killed and how far into the run each one fell, the gold you looted, how many items you looted, the XP you earned, and every player's loot with its icon and count. Items won by a roll show the roll, such as Need 87. Hover an item for its tooltip, or shift-click it to link it in chat. A Details panel lists your group, your gray items and what they are worth, your deaths, and how the run ended.
+
+On Retail and WoW Forever a **Group stats** table adds each player's damage, healing, interrupts, and deaths from the game's own damage meter, and a Mythic+ run shows its key level, its time against the limit, and how many levels the key went up.
+
+A run starts when you enter and lasts until its last boss dies or the game marks it done, as it does for a finder dungeon, a Mythic+ key or a delve. Dying and running back never ends it, and leaving for up to 10 minutes, for a hearth or a disconnect, keeps it open. A run you leave unfinished with no boss killed is not saved.
+
+When a report is ready, a popup near the top of your screen says so, and clicking it opens the report. The popup waits until you leave combat and goes away by itself after 30 seconds.
+
+Open your reports at any time with **Open Instance Reports** on the card, **`/lp report`**, or a minimap click set to Instance Reports. The window opens on your newest run, or on the run you are in, and the dropdown at the bottom picks another. **Delete** removes a report after asking first.
+
+The **Instance Reports** card on the Recap page holds its settings:
+
+- **Record Instance Runs** turns the reports on or off.
+- **Dungeons**, **Raids**, and **Delves and Scenarios** pick which runs get a report. Delves and scenarios are off by default. **Retail only**.
+- **After a Run** picks how you are told: **Popup**, a clickable **Chat link**, or **Off**. Reports are saved either way.
+- **Group Members' Items** sets the lowest quality listed for the others in your group, Uncommon and up by default. Your own items are always listed, and grays are counted under Details.
+- **Keep the Last** sets how many runs are kept, from 5 to 25, 10 by default. The oldest report is dropped when a new one is saved.
+- **Test Notice** shows the notice for a sample report, as a chat link if you picked Chat link and as a popup otherwise, and **Start Test Mode** shows it too.
 
 ***
 
@@ -390,6 +411,10 @@ Three optional lines that Loot Pro can add to item tooltips. They are spread acr
 | **`/lp`** | Open or close the settings window |
 | **`/lp recap`** | Print the session recap to chat |
 | **`/lp recap reset`** | Start a fresh recap session |
+| **`/lp report`** | Open the Instance Reports window on the run you are in, or on your newest run |
+| **`/lp report <n>`** | Open a saved report by its number, 1 being the newest |
+| **`/lp report list`** | List your saved reports in chat |
+| **`/lp report print`** | Print the run in progress, or the newest report, to chat |
 | **`/lp pause`** | Pause or resume the session timer |
 | **`/lp about`** | Open the About page and the in-game changelog |
 | **`/lp whatsnew`** | Open the What's New window again |
@@ -433,6 +458,8 @@ Loot Pro runs on Midnight (12.1), Classic Era (1.15.9), Burning Crusade Classic 
 | Group Loot Transmog button, Greed or Transmog rule, and New Appearances border | Yes | Not available, no transmog rolls | Yes |
 | Group Loot Disenchant button and rule | Not available | Mists of Pandaria Classic only | Not available |
 | Group Loot green upgrade border | Yes, with or without Pawn | Needs Pawn | Yes, with or without Pawn |
+| Instance Reports group stats | Yes | Not available, no built-in damage meter | Yes |
+| Instance Reports for delves and scenarios | Yes | Not available | Present, but a Vanilla ruleset has no delves |
 | Everything else | Yes | Yes | Yes |
 
 On the Classic versions, options that do not apply are simply left out of the settings window rather than shown and broken. WoW Forever plays by the original game's rules on the modern Midnight client, so Loot Pro treats it as Retail and keeps the Retail-only options, even where a Vanilla ruleset gives them nothing to find. The loot spec reminder is the one option it leaves out.

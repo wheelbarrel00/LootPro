@@ -1318,6 +1318,7 @@ local MM_ACTION_LABEL = {
     settings = "Open Settings",
     recap    = "Print Recap",
     lock     = "Toggle Lock",
+    reports  = "Instance Reports",
     none     = "Nothing",
 }
 
@@ -1332,6 +1333,8 @@ function addon:DoMinimapAction(action)
             self:UpdateAllVisuals()
             if ns.Settings then ns.Settings.Redraw() end
         end
+    elseif action == "reports" then
+        if ns.ReportsWindow and self:IsReady() then ns.ReportsWindow.Show() end
     end
 end
 

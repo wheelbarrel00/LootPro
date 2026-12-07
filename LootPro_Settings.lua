@@ -387,6 +387,7 @@ local function startTest()
     addon.lootFrame.display:SetFading(false)
     addon:PostTestMessages()
     if addon.GroupLootTest then addon.GroupLootTest(true) end
+    if addon.ReportsTest then addon.ReportsTest(true) end
     paintTest()
 end
 
@@ -398,6 +399,7 @@ local function stopTest()
     addon.lootFrame.display:Clear()
     addon:ClearFramedRows()
     if addon.GroupLootTest then addon.GroupLootTest(false) end
+    if addon.ReportsTest then addon.ReportsTest(false) end
     paintTest()
 end
 
@@ -412,7 +414,7 @@ function Settings.FeedFooter(self, bar)
         function(v) setLocked(not v) end,
         "Unlocks the loot and combat feeds, and the roll windows when Group Loot is on, so you can drag them into place. They lock again when this window closes.")
     unlock:SetPoint("LEFT")
-    local tip = "Fills both feeds with sample lines in your current settings, and shows sample rolls when Group Loot is on, so you can see each change as you make it. Stops when this window closes."
+    local tip = "Fills both feeds with sample lines in your current settings, shows sample rolls when Group Loot is on, and shows a sample instance report notice, so you can see each change as you make it. Stops when this window closes."
     local pair = {
         start = self:CreateButton(bar, "Start Test Mode", nil, startTest, tip),
         stop  = self:CreateButton(bar, "Stop Test Mode", nil, stopTest, tip, "primary"),

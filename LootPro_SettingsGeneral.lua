@@ -7,6 +7,7 @@ local MINIMAP_ACTIONS = {
     { value = "settings", label = "Open Settings" },
     { value = "recap",    label = "Print Recap" },
     { value = "lock",     label = "Toggle Lock" },
+    { value = "reports",  label = "Instance Reports" },
     { value = "none",     label = "Nothing" },
 }
 

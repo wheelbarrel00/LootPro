@@ -12,6 +12,26 @@ local TIP = {
     reset = "Starts a fresh session. The gray-selling total on the Vendor page clears with it.",
     pause = "Stops the session clock, so the per-hour rates leave out a break. Loot is still counted while paused.",
     resume = "Starts the session clock again.",
+    reports = "Saves a report for each dungeon and raid you run: time, bosses, gold, XP, and who got what. Type /lp report to open them.",
+    count = "Which runs get a report. A run starts when you enter and lasts until its last boss dies or the game marks it done, as it does for a finder dungeon, a Mythic+ key or a delve. Its report is saved when you leave, or 10 minutes later if it is unfinished. A run you leave unfinished with no boss killed is not saved.",
+    notice = "How Loot Pro tells you a report is ready: a Popup at the top of your screen, a clickable Chat link, or Off. Reports are saved either way.",
+    others = "The lowest quality of group members' items to list. Your own items are always listed, and grays are counted under Details.",
+    keep = "How many runs to keep. The oldest report is dropped when a new one is saved.",
+    open = "Opens the report window on the run you are in, or on your newest run.",
+    test = "Shows the notice for a sample report: a Chat link if you picked that above, otherwise a Popup, even with Off.",
+}
+
+local NOTICE = {
+    { value = "popup", label = "Popup" },
+    { value = "chat",  label = "Chat link" },
+    { value = "off",   label = "Off" },
+}
+
+local OTHERS = {
+    { value = 1, label = "Common+" },
+    { value = 2, label = "Uncommon+" },
+    { value = 3, label = "Rare+" },
+    { value = 4, label = "Epic+" },
 }
 
 local OFF = "Session recap is turned off. Enable it above to start tracking gold, items, currency, and notable drops."
@@ -89,6 +109,43 @@ local function figures(self, content, card)
     return f
 end
 
+local function reportsCard(self, content, stack)
+    local function rc() return config().reports end
+    local card = stack(self:CreateGroup(content, "Instance Reports"))
+    card:Add(self:CreateCheckbox(content, "Record Instance Runs",
+        function() return rc().enabled end, function(v) rc().enabled = v; Settings.Redraw() end, TIP.reports))
+    local deps = {}
+    local function dep(control)
+        card:Add(control, { dependent = true })
+        deps[#deps + 1] = control
+        return control
+    end
+    dep(self:CreateCheckbox(content, "Dungeons", function() return rc().dungeons end,
+        function(v) rc().dungeons = v end, TIP.count))
+    dep(self:CreateCheckbox(content, "Raids", function() return rc().raids end,
+        function(v) rc().raids = v end, TIP.count))
+    if addon.IS_RETAIL then
+        dep(self:CreateCheckbox(content, "Delves and Scenarios", function() return rc().delves end,
+            function(v) rc().delves = v end, TIP.count))
+    end
+    local function dim(control)
+        card:Add(control)
+        deps[#deps + 1] = control
+    end
+    dim(self:CreateRadioGroup(content, "After a Run", NOTICE, function() return rc().notice end,
+        function(v) rc().notice = v end, nil, nil, "After a Run", TIP.notice))
+    dim(self:CreateDropdown(content, "Group Members' Items", OTHERS, function() return rc().minQuality end,
+        function(v) rc().minQuality = v end, TIP.others))
+    dim(self:CreateSlider(content, "Keep the Last", 5, 25, 1, function() return rc().keep end,
+        function(v) rc().keep = math.floor(v + 0.5) end, TIP.keep, function(v) return ("%d runs"):format(v) end))
+    Settings.ButtonRow(self, content, card, {
+        { "Open Instance Reports", function() ns.ReportsWindow.Show() end, TIP.open },
+        { "Test Notice", function() ns.ReportsWindow.Notify(ns.Reports.Sample(), rc().notice == "chat" and "chat" or "popup", true) end, TIP.test },
+    })
+    card.deps = deps
+    return card
+end
+
 local function textRow(self, content, card, label)
     local row = self:CreateTextRow(content, label, "")
     row.text:SetTextColor(ui:Color("text"))
@@ -164,6 +221,8 @@ local function build(self, content)
             function() return config().tooltipCollected end, function(v) config().tooltipCollected = v end, TIP.owned))
     end
 
+    p.reports = reportsCard(self, content, stack)
+
     p.session = stack(self:CreateGroup(content, "This Session"))
     self:AttachTooltip(p.session.label, "This Session", TIP.session)
     p.off = offNote(self, content, p.session)
@@ -219,6 +278,7 @@ local function build(self, content)
     local function paint()
         local on = config().recapEnabled and true or false
         self:SetDependent(p.looted, on)
+        for _, c in ipairs(p.reports.deps) do self:SetDependent(c, config().reports.enabled and true or false) end
         local s = addon:RecapGetSession()
         seen = s.version
         p.off:SetShown(not on)
@@ -254,7 +314,7 @@ local function build(self, content)
         end
         p.currencyCard:SetShown(currencies > 0)
         p.notableCard:SetShown(notables > 0)
-        for _, card in ipairs({ top, p.session, p.currencyCard, p.notableCard }) do card:Layout() end
+        for _, card in ipairs({ top, p.reports, p.session, p.currencyCard, p.notableCard }) do card:Layout() end
         restack()
         self:MeasureContent(content)
     end
